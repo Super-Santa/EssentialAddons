@@ -1,25 +1,25 @@
 [versions]
-minecraft     = "26.3"
-fabric-loader = "0.19.5"
-fabric-api    = "0.160.5+26.3"
-fabric-kotlin = "1.14.1+kotlin.2.4.20"
+minecraft     = "26.4"
+fabric-loader = "0.20.1"
+fabric-api    = "0.169.3+26.4.1"
+fabric-kotlin = "1.14.4+kotlin.2.5.0"
 arcade        = "0.14.0-beta.7+26.3"
-carpet        = "26.3"
+carpet        = "26.4+v261209"
 
 # Compatability
-lithium       = "mc26.3-0.26.4-fabric"
+lithium       = "mc26.4-0.27.0-fabric"
 
 # Plugins
-fabric-loom   = "1.17-SNAPSHOT"
-mod-publish   = "2.2.0"
-joystick      = "1.0.3"
+fabric-loom   = "1.20-SNAPSHOT"
+mod-publish   = "2.2.1"
+joystick      = "1.0.6"
 
 [libraries]
 minecraft     = { module = "com.mojang:minecraft"               , version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader"         , version.ref = "fabric-loader" }
 fabric-api    = { module = "net.fabricmc.fabric-api:fabric-api" , version.ref = "fabric-api" }
 fabric-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-kotlin" }
-carpet        = { module = "com.github.gnembon:fabric-carpet"   , version.ref = "carpet" }
+carpet        = { module = "carpet:fabric-carpet"               , version.ref = "carpet" }
 
 # Compatability
 lithium       = { module = "maven.modrinth:lithium"             , version.ref = "lithium" }

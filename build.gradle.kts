@@ -18,6 +18,7 @@ repositories {
     maven("https://maven.parchmentmc.org/")
     maven("https://api.modrinth.com/maven")
     maven("https://jitpack.io")
+    maven("https://masa.dy.fi/maven/")
 }
 
 val modVersion = "2.6.2"
