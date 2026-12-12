@@ -6,7 +6,7 @@ import me.supersanta.essential_addons.EssentialSettings
 import me.supersanta.essential_addons.utils.requires
 import me.supersanta.essential_addons.utils.sendToActionBar
 import net.casual.arcade.commands.CommandTree
-import net.casual.arcade.commands.executes
+import net.casual.arcade.commands.utils.executes
 import net.casual.arcade.utils.component.gold
 import net.casual.arcade.utils.player.resetHealth
 import net.casual.arcade.utils.player.resetHunger

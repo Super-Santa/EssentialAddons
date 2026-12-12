@@ -1,17 +1,17 @@
 package me.supersanta.essential_addons.commands
 
-import com.mojang.brigadier.arguments.DoubleArgumentType
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
 import me.supersanta.essential_addons.EssentialSettings
 import me.supersanta.essential_addons.utils.requires
 import net.casual.arcade.commands.CommandTree
-import net.casual.arcade.commands.argument
-import net.casual.arcade.commands.locationWithLevel
-import net.casual.arcade.commands.success
+import net.casual.arcade.commands.utils.argument
+import net.casual.arcade.commands.utils.locationWithLevel
+import net.casual.arcade.commands.utils.success
 import net.casual.arcade.utils.component.lime
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
+import net.minecraft.commands.arguments.DoubleArgument
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.item.PrimedTnt
@@ -21,7 +21,7 @@ object DefuseCommand: CommandTree<CommandSourceStack> {
     override fun create(buildContext: CommandBuildContext): LiteralArgumentBuilder<CommandSourceStack> {
         return CommandTree.buildLiteral("defuse") {
             requires(EssentialSettings::commandDefuse, "command.defuse")
-            argument("range", DoubleArgumentType.doubleArg(0.0)) {
+            argument("range", DoubleArgument.doubleArg(0.0)) {
                 executes(::defuseTnt)
             }
         }
@@ -29,7 +29,7 @@ object DefuseCommand: CommandTree<CommandSourceStack> {
 
     private fun defuseTnt(context: CommandContext<CommandSourceStack>): Int {
         val location = context.source.locationWithLevel
-        val range = DoubleArgumentType.getDouble(context, "range")
+        val range = DoubleArgument.getDouble(context, "range")
         val aabb = AABB.ofSize(location.position, range, range, range)
         val entities = location.level.getEntitiesOfClass(PrimedTnt::class.java, aabb) { tnt ->
             tnt.distanceToSqr(location.position) < range * range

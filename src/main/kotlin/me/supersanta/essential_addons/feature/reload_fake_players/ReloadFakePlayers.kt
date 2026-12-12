@@ -22,6 +22,7 @@ import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ClientInformation
 import net.minecraft.server.level.ServerLevel
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.network.ClientDebugInfo
 import net.minecraft.server.network.CommonListenerCookie
 import net.minecraft.server.players.NameAndId
 import net.minecraft.util.ProblemReporter
@@ -59,7 +60,7 @@ object ReloadFakePlayers {
             val player = EntityPlayerMPFake.respawnFake(server, level, profile, ClientInformation.createDefault())
             server.playerList.placeNewPlayer(
                 FakeClientConnection(PacketFlow.SERVERBOUND), player,
-                CommonListenerCookie(profile, 0, player.clientInformation(), false)
+                CommonListenerCookie(profile, 0, player.clientInformation(), false, ClientDebugInfo())
             )
             EntityPlayerMPFakeInvoker.invokeLoadPlayerData(player)
             player.entityData.set(PlayerAccessor.getCustomizationAccessor(), 0x7F)

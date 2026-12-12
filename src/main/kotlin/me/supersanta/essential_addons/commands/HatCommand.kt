@@ -5,7 +5,7 @@ import com.mojang.brigadier.context.CommandContext
 import me.supersanta.essential_addons.EssentialSettings
 import me.supersanta.essential_addons.utils.requires
 import net.casual.arcade.commands.CommandTree
-import net.casual.arcade.commands.executes
+import net.casual.arcade.commands.utils.executes
 import net.minecraft.commands.CommandBuildContext
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.util.Prediction

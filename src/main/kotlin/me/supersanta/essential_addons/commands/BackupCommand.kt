@@ -8,9 +8,9 @@ import me.supersanta.essential_addons.EssentialSettings
 import me.supersanta.essential_addons.utils.requires
 import me.supersanta.essential_addons.utils.storageAccess
 import net.casual.arcade.commands.CommandTree
-import net.casual.arcade.commands.argument
-import net.casual.arcade.commands.fail
-import net.casual.arcade.commands.success
+import net.casual.arcade.commands.utils.argument
+import net.casual.arcade.commands.utils.fail
+import net.casual.arcade.commands.utils.success
 import net.casual.arcade.utils.component.lime
 import net.casual.arcade.utils.registries.toIdString
 import net.minecraft.commands.CommandBuildContext

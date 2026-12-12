@@ -21,7 +21,7 @@ repositories {
     maven("https://masa.dy.fi/maven/")
 }
 
-val modVersion = "2.6.2"
+val modVersion = "2.7.0"
 val releaseVersion = "${modVersion}+${libs.versions.minecraft.get()}"
 version = releaseVersion
 group = "me.supersanta"
@@ -69,7 +69,7 @@ tasks {
     publishMods {
         file = jar.get().archiveFile
         changelog = """
-        - Fix items not dropping on player/entity death
+        - Update to 26.4
         """.trimIndent()
         type = STABLE
         modLoaders.add("fabric")

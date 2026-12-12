@@ -8,6 +8,7 @@
   },
   "mixins": [
     "MinecraftServerAccessor",
+    "carpet.CommandHelperInvoker",
     "compat.lithium.HopperHelperMixin",
     "compat.lithium.LithiumStackListMixin",
     "feature.broadcast_to_all.CommandSourceStackMixin",

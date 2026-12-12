@@ -1,6 +1,8 @@
 package me.supersanta.essential_addons.mixins.feature.public_commands;
 
 import me.supersanta.essential_addons.EssentialSettings;
+import net.casual.arcade.commands.utils.PermissionUtilsKt;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.commands.OpCommand;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,6 +22,8 @@ public class OpCommandMixin {
         )
     )
     private static Predicate<CommandSourceStack> getRequirements(Predicate<CommandSourceStack> predicate) {
-        return predicate.or(_ -> EssentialSettings.commandPublicOp);
+        return PermissionUtilsKt.orRequires(
+            predicate, PermissionPredicates.custom(_ -> EssentialSettings.commandPublicOp, false)
+        );
     }
 }

@@ -18,16 +18,17 @@ public class ItemFrameMixin {
         method = "dropItem(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;Z)V",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/decoration/ItemFrame;spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/item/ItemEntity;"
+            target = "Lnet/minecraft/world/entity/decoration/ItemFrame;spawnAtLocation(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;F)Lnet/minecraft/world/entity/item/ItemEntity;"
         )
     )
     private ItemEntity onDropItem(
         ItemFrame instance,
         ServerLevel level,
         ItemStack stack,
+        float offset,
         Operation<ItemEntity> original,
         @Local(argsOnly = true) Entity causedBy
     ) {
-        return CarefulDrop.carefullyDrop(causedBy, stack, remaining -> original.call(instance, level, remaining));
+        return CarefulDrop.carefullyDrop(causedBy, stack, remaining -> original.call(instance, level, remaining, offset));
     }
 }

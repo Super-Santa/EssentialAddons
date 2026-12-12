@@ -7,10 +7,13 @@ import me.supersanta.essential_addons.feature.extensions.PlayerSubscriptionsExte
 import me.supersanta.essential_addons.feature.extensions.PlayerSubscriptionsExtension.Companion.hasSubscription
 import me.supersanta.essential_addons.feature.subscription.EssentialSubscriptions
 import me.supersanta.essential_addons.mixins.MinecraftServerAccessor
+import me.supersanta.essential_addons.mixins.carpet.CommandHelperInvoker
+import net.casual.arcade.commands.utils.requiresPermissionOr
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.network.chat.Component
 import net.minecraft.server.MinecraftServer
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.server.permissions.LevelBasedPermissionSet
 import net.minecraft.world.item.Item
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.ShulkerBoxBlock
@@ -28,8 +31,8 @@ fun ArgumentBuilder<CommandSourceStack, *>.requires(
     setting: () -> Any,
     permission: String
 ) {
-    this.requires { source ->
-        source.has(setting.invoke(), permission)
+    this.requiresPermissionOr(EssentialAddons.id(permission)) { context ->
+        CommandHelperInvoker.ea_canUseCommand(LevelBasedPermissionSet.forLevel(context.permissionLevel()), setting.invoke())
     }
 }
 

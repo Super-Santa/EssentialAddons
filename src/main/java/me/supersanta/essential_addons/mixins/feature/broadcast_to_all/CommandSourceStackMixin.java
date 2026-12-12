@@ -15,7 +15,7 @@ public class CommandSourceStackMixin {
             target = "Lnet/minecraft/server/players/PlayerList;isOp(Lnet/minecraft/server/players/NameAndId;)Z"
         )
     )
-    private boolean shouldBroadcast(boolean original) {
+    private static boolean shouldBroadcast(boolean original) {
         return original || EssentialSettings.broadcastToAll;
     }
 }

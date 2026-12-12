@@ -3,6 +3,9 @@ package me.supersanta.essential_addons.mixins.feature.public_commands;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import me.supersanta.essential_addons.EssentialSettings;
+import net.casual.arcade.commands.utils.PermissionUtilsKt;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.commands.ScoreboardCommand;
@@ -23,7 +26,9 @@ public class ScoreboardCommandMixin {
         )
     )
     private static Predicate<CommandSourceStack> getRequirements(Predicate<CommandSourceStack> requirement) {
-        return requirement.or(_ -> EssentialSettings.commandPublicScoreboard);
+        return PermissionUtilsKt.orRequires(
+            requirement, PermissionPredicates.custom(_ -> EssentialSettings.commandPublicScoreboard, false)
+        );
     }
 
     @ModifyExpressionValue(
@@ -38,7 +43,7 @@ public class ScoreboardCommandMixin {
     ) {
         switch (original.getLiteral()) {
             case "players", "teams", "remove", "modify" -> {
-                original.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+                original.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
             }
         }
         return original;

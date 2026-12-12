@@ -10,7 +10,7 @@ import net.casual.arcade.events.server.player.PlayerSpectatorTeleportEvent
 import net.casual.arcade.events.utils.register
 import net.casual.arcade.utils.component.gold
 import net.casual.arcade.utils.component.red
-import net.minecraft.commands.Commands
+import net.minecraft.commands.CommandPermissionLevels
 import net.minecraft.network.chat.Component
 import net.minecraft.server.level.ServerPlayer
 
@@ -21,7 +21,7 @@ object TeleportBlacklist {
 
     private fun onPlayerSpectatorTeleport(event: PlayerSpectatorTeleportEvent) {
         val player = event.player
-        if (Commands.LEVEL_OWNERS.check(player.permissions())) {
+        if (CommandPermissionLevels.LEVEL_OWNERS.check(player.permissions())) {
             return
         }
 

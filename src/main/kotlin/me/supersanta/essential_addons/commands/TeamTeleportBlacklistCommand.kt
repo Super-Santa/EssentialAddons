@@ -4,9 +4,9 @@ import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
 import me.supersanta.essential_addons.feature.extensions.TeamTeleportBlacklistExtension.Companion.blacklistedFromTeleportingTo
 import net.casual.arcade.commands.CommandTree
-import net.casual.arcade.commands.argument
-import net.casual.arcade.commands.literal
-import net.casual.arcade.commands.success
+import net.casual.arcade.commands.utils.argument
+import net.casual.arcade.commands.utils.literal
+import net.casual.arcade.commands.utils.success
 import net.casual.arcade.utils.component.lime
 import net.casual.arcade.utils.component.wrap
 import net.minecraft.commands.CommandBuildContext

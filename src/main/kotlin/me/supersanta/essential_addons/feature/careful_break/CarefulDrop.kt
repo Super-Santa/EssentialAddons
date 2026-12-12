@@ -8,7 +8,6 @@ import net.casual.arcade.utils.player.dropItemStackIntoInventory
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.world.Container
 import net.minecraft.world.Containers
-import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.level.Level
@@ -18,12 +17,11 @@ object CarefulDrop {
 
     @JvmStatic
     fun carefullyDropContents(
-        source: DamageSource,
+        attacker: Entity?,
         level: Level,
         entity: Entity,
         container: Container
     ): Boolean {
-        val attacker = source.entity
         if (attacker is ServerPlayer && attacker.hasCarefulDrop()) {
             this.carefullyDropContents(attacker, level, entity, container)
             return true
@@ -35,9 +33,8 @@ object CarefulDrop {
     fun <T> carefullyDrop(entity: Entity?, stack: ItemStack, remaining: (ItemStack) -> T): T? {
         if (entity is ServerPlayer && entity.hasCarefulDrop()) {
             return this.carefullyDrop(entity, stack, remaining)
-        } else {
-            return remaining.invoke(stack)
         }
+        return remaining.invoke(stack)
     }
 
     @JvmStatic
@@ -60,7 +57,7 @@ object CarefulDrop {
     }
 
     private fun carefullyDropContents(player: ServerPlayer, level: Level, entity: Entity, container: Container) {
-        val (x, y, z) = entity.position()
+        val [x, y, z] = entity.position()
         for (i in 0..< container.containerSize) {
             val stack = container.getItem(i)
             player.dropItemStackIntoInventory(stack) { remaining ->

@@ -7,12 +7,13 @@ import me.supersanta.essential_addons.feature.extensions.PlayerSubscriptionsExte
 import me.supersanta.essential_addons.feature.subscription.EssentialSubscription
 import me.supersanta.essential_addons.feature.subscription.EssentialSubscriptions
 import me.supersanta.essential_addons.utils.EssentialRegistryKeys
+import me.supersanta.essential_addons.utils.requires
 import me.supersanta.essential_addons.utils.sendToActionBar
 import net.casual.arcade.commands.CommandTree
-import net.casual.arcade.commands.argument
 import net.casual.arcade.commands.arguments.RegistryElementArgument
-import net.casual.arcade.commands.executes
-import net.casual.arcade.commands.literal
+import net.casual.arcade.commands.utils.argument
+import net.casual.arcade.commands.utils.executes
+import net.casual.arcade.commands.utils.literal
 import net.casual.arcade.utils.component.aqua
 import net.casual.arcade.utils.component.gold
 import net.casual.arcade.utils.component.lime
@@ -25,7 +26,7 @@ import net.minecraft.network.chat.Component
 object SubscribeCommand: CommandTree<CommandSourceStack> {
     override fun create(buildContext: CommandBuildContext): LiteralArgumentBuilder<CommandSourceStack> {
         return CommandTree.buildLiteral("subscribe") {
-            requires { EssentialSubscriptions.canUseSubscribeCommand() }
+            requires(EssentialSubscriptions::canUseSubscribeCommand, "command.subscribe")
             literal("toggle") {
                 argument("subscription", RegistryElementArgument.element(EssentialRegistryKeys.SUBSCRIPTION) { _, v -> v.available() }) {
                     executes(::toggleSubscription)
